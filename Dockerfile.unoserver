@@ -11,6 +11,9 @@ RUN CGO_ENABLED=0 go build -o unoserver-rest-api .
 # Final image with LibreOffice + unoserver + REST API
 FROM libreofficedocker/libreoffice-unoserver:3.21
 
+# The base image is rebuilt less often than Alpine ships security fixes
+RUN apk upgrade --no-cache
+
 # Upgrade unoserver to 2.2.2 (supports --input-filter for PDF import)
 RUN /venv/bin/pip install --no-cache-dir unoserver==2.2.2
 
